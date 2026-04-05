@@ -1,0 +1,1444 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>From Silence to Signals</title>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet"/>
+  <link rel="icon" type="image/jpg" href="mic_pink-removebg-preview.png">
+  
+<style>
+    :root {
+      --pink: #e84393; 
+      --pink: #F4C2C2;
+      --white: #f0f4ff;
+      --card-bg: rgba(5, 2, 2, 0.04);
+      --border: rgb(233, 142, 165);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background-color: #fff;
+      color: #333;
+      overflow-x: hidden;
+    }
+
+
+
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url(pink\ aura.jpg);
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.4; 
+    }
+
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.2rem 4rem;
+      background: #f8eded;
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-logo {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: 1.1rem;
+      letter-spacing: 0.05em;
+      color: #333;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2.5rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: #333;
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      transition: color 0.25s;
+    }
+
+    .nav-links a:hover { color: #333; }
+
+    .about .row{
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+    padding: .5rem 0;
+    padding-bottom: 2rem;
+}
+
+.about .row .video-container{
+    flex: 1 1 30rem;
+    position: relative;
+}
+
+.about .row .video-container video{
+    width: 100%;
+    border: 1rem solid #fff;
+    border-radius: .5rem;
+    box-shadow: 0 .5rem 1rem rgba(0,0,0,.1);
+    height: 100%;
+    object-fit: cover;
+}
+
+.about .row .video-container h3{
+    position: absolute;
+    top: 50%; transform: translateY(-50%);
+    font-size: 3rem;
+    background: #e84393;
+    width: 100%;
+    padding: 1rem 2rem;
+    text-align: center;
+    mix-blend-mode: screen;
+}
+.about .row .content{
+    flex:1 1 30rem;
+}
+
+.about .row .content h3{
+    font-size: 3rem;
+    color: #333;
+}
+
+.about .row .content p{
+    font-size: 1rem;
+    color: #333;
+    padding: .5rem 0;
+    padding-top: .5rem;
+    line-height: 1.5;
+}
+
+
+
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      padding: 8rem 4rem 4rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-glow {
+      position: absolute;
+      width: 700px; height: 700px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(241, 119, 180, 0.692) 0%, transparent 70%);
+      top: -100px; right: -200px;
+      pointer-events: none;
+      animation: pulse 6s ease-in-out infinite;
+    }
+
+    .hero-glow-2 {
+      position: absolute;
+      width: 500px; height: 500px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(221, 119, 127, 0.795) 0%, transparent 70%);
+      bottom: -100px; left: -150px;
+      pointer-events: none;
+      animation: pulse 8s ease-in-out infinite reverse;
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.1); opacity: 0.7; }
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: center;
+      max-width: 1200px;
+      margin: 0 auto;
+      width: 100%;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: rgba(240, 244, 245, 0.1);
+      border: 1px solid rgba(238, 159, 186, 0.979);
+      border-radius: 2rem;
+      padding: 0.35rem 1rem;
+      font-size: 0.75rem;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--pink);
+      margin-bottom: 1.5rem;
+      animation: fadeUp 0.8s ease both;
+    }
+
+    .hero-tag::before {
+      content: '';
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      background: var(--pink);
+      animation: blink 1.5s ease-in-out infinite;
+    }
+
+    @keyframes blink {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.2; }
+    }
+
+    h1 {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: clamp(2.4rem, 4vw, 3.8rem);
+      line-height: 1.08;
+      letter-spacing: -0.02em;
+      margin-bottom: 1.5rem;
+      animation: fadeUp 0.8s 0.15s ease both;
+    }
+
+    h1 span {
+      background: linear-gradient(135deg, #e84393);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero-desc {
+      font-size: 1.05rem;
+      font-weight: 300;
+      line-height: 1.5rem;
+      color: #333;
+      margin-bottom: 2.5rem;
+      max-width: 480px;
+      animation: fadeUp 0.8s 0.3s ease both;
+    }
+
+    .hero-cta {
+      display: flex;
+      gap: 1rem;
+      animation: fadeUp 0.8s 0.45s ease both;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--pink), var(--white));
+      color: #333;
+      font-family: 'Syne', sans-serif;
+      font-weight: 700;
+      font-size: 0.85rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 0.85rem 2rem;
+      border-radius: 0.5rem;
+      text-decoration: none;
+      transition: transform 0.2s, box-shadow 0.2s;
+      box-shadow: 0 0 30px rgba(235, 133, 167, 0.952);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 0 50px rgba(247, 234, 235, 0.897);
+    }
+
+    .btn-outline {
+      border: 1px solid var(--border);
+      color: #333;
+      font-family: 'Syne', sans-serif;
+      font-weight: 600;
+      font-size: 0.85rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 0.85rem 2rem;
+      border-radius: 0.5rem;
+      text-decoration: none;
+      transition: border-color 0.2s, color 0.2s;
+    }
+
+    .btn-outline:hover {
+      border-color: var(--pink);
+      color: var(--pink);
+    }
+
+    .hero-visual {
+      position: relative;
+      animation: fadeUp 0.8s 0.2s ease both;
+    }
+
+    .hero-card-main {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 1.5rem;
+      padding: 2.5rem;
+      backdrop-filter: blur(10px);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-card-main::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--black), transparent);
+    }
+
+    .card-icon-row {
+      display: flex;
+      gap: 0.75rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .card-dot { width: 10px; height: 10px; border-radius: 50%; }
+    .card-dot.r { background: #ff69b4; }
+    .card-dot.y { background: #FFB7C5; }
+    .card-dot.g { background: #FC8EAC; }
+
+    .card-label {
+      font-family: 'Syne', sans-serif;
+      font-size: 0.7rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #333;
+      margin-bottom: 1rem;
+    }
+
+    .stat-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+
+    .stat-item {
+      background: rgba(0,212,255,0.05);
+      border: 1px solid var(--border);
+      border-radius: 0.75rem;
+      padding: 1rem;
+    }
+
+    .stat-num {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: 1.8rem;
+      color: #333;
+      line-height: 1;
+      margin-bottom: 0.3rem;
+    }
+
+    .stat-label { font-size: 0.75rem; color: #333; }
+
+    .floating-badge {
+      position: absolute;
+      bottom: -1.5rem; right: -1.5rem;
+      background: linear-gradient(135deg, var(--blue), #fc94b3);
+      border: 1px solid rgba(240, 152, 185, 0.959);
+      border-radius: 1rem;
+      padding: 1rem 1.5rem;
+      font-family: 'Syne', sans-serif;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--pink);
+      box-shadow: 0 20px 60px rgba(0,0,0,0.4);
+      animation: float 4s ease-in-out infinite;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-8px); }
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    section { padding: 6rem 4rem; position: relative; z-index: 1; }
+
+    .section-inner { max-width: 1100px; margin: 0 auto; }
+
+    .section-eyebrow {
+      font-family: 'Syne', sans-serif;
+      font-size: 0.7rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: #ff69b4;
+      margin-bottom: 0.75rem;
+    }
+
+    .section-title {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: clamp(1.8rem, 3vw, 2.8rem);
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+      margin-bottom: 1.25rem;
+    }
+
+    .section-body {
+      font-size: 1rem;
+      font-weight: 300;
+      line-height: 1.8;
+      color: #333;
+      max-width: 640px;
+    }
+
+    .products .box-container{
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0;
+}
+
+.products .box-container .box{
+    flex:1 1 30rem;
+    box-shadow: 0 .5rem 1.5rem rgba(0,0,0,.1);
+    border-radius: .5rem;
+    border: .1rem solid rgba(245, 142, 142, 0.87);
+    position: relative;
+}
+
+.products .box-container .box .discount{
+    position:relative;
+    top: 1rem; left: 1rem;
+    padding: .7rem 1rem;
+    font-size: 2rem; 
+    color: black;
+    background: rgba(224, 176, 176, 0.5);
+    z-index: 1;
+    border-radius: .5rem;
+}
+
+.products .box-container .box .image{
+position: relative;
+text-align: center;
+padding-top: 2rem;
+overflow: hidden;
+}
+
+.products .box-container .box .image img{
+    height: 20rem;
+}
+
+.products .box-container .box:hover .image img{
+    transform: scale(1.1);
+}
+
+    .divider {
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--pink), transparent);
+      margin: 0 4rem;
+    }
+
+    .mv-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+      margin-top: 3rem;
+    }
+
+    .mv-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 1.25rem;
+      padding: 2.5rem;
+      position: relative;
+      overflow: hidden;
+      transition: border-color 0.3s, transform 0.3s;
+    }
+
+    .mv-card:hover {
+      border-color: rgb(12, 11, 11);
+      transform: translateY(-4px);
+    }
+
+    .mv-card::after {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--pink), var(--white));
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+
+    .mv-card:hover::after { opacity: 1; }
+
+    .mv-icon { font-size: 2.2rem; margin-bottom: 1.2rem; display: block; }
+
+    .mv-card h3 {
+      font-family: 'Syne', sans-serif;
+      font-weight: 700;
+      font-size: 1.3rem;
+      margin-bottom: 0.75rem;
+      color: #333;
+    }
+
+    .mv-card p {
+      font-size: 0.92rem;
+      font-weight: 300;
+      line-height: 1.75;
+      color: #333; 
+    }
+
+    .desc-section { background: rgba(255,255,255,0.015); }
+
+    .desc-grid {
+      display: grid;
+      grid-template-columns: .5fr .5fr .5fr;
+      gap: 1rem;
+      margin-top: 2rem;
+    }
+
+    .desc-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 1.5rem;
+      padding: 1rem;
+      transition: border-color 0.3s, transform 0.3s;
+    }
+
+    .desc-card:hover {
+      border-color: rgba(238, 112, 150, 0.932);
+      transform: translateY(-4px);
+    }
+
+    .desc-card-num {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: 3rem;
+      line-height: 1;
+      margin-bottom: 0.75rem;
+      background: linear-gradient(135deg, #f8aabc);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .desc-card h4 {
+      font-family: 'Syne', sans-serif;
+      font-weight: 700;
+      font-size: 1rem;
+      margin-bottom: 0.6rem;
+    }
+
+    .desc-card p {
+      font-size: 0.88rem;
+      font-weight: 300;
+      line-height: 1.7;
+      color: #333;
+    }
+
+    .skills-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-top: 2rem;
+    }
+
+    .skill-pill {
+      background: rgb(248, 111, 157);
+      border: 1px solid rgb(241, 153, 190);
+      border-radius: 2rem;
+      padding: 0.5rem 1.25rem;
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: #333;
+      transition: background 0.2s;
+    }
+
+    .skill-pill:hover { background: rgb(255, 167, 204); }
+
+    .budget-wrapper {
+      margin-top: 3rem;
+      background: var(--white);
+      border: 1px solid var(--pink);
+      border-radius: 1.5rem;
+      overflow: hidden;
+    }
+
+    .budget-header {
+      background: rgb(243, 195, 218);
+      border-bottom: 1px solid var(--border);
+      padding: 1.25rem 2rem;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      font-family: 'Syne', sans-serif;
+      font-size: 0.75rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #333;
+    }
+
+    .budget-row {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      align-items: center;
+      padding: 1.25rem 2rem;
+      border-bottom: 1px solid rgb(214, 208, 210);
+      transition: background 0.2s;
+    }
+
+    .budget-row:hover { background: rgb(225, 171, 199); }
+    .budget-row:last-child { border-bottom: none; }
+
+    .budget-item-name { font-size: 0.95rem; color: #333; }
+
+    .budget-item-amount {
+      font-family: 'Syne', sans-serif;
+      font-weight: 700;
+      font-size: 1rem;
+      color: #69002c;
+    }
+
+    .budget-total {
+      background: rgb(255, 171, 199);
+      border-top: 1px solid rgb(255, 137, 153);
+      display: grid;
+      grid-template-columns: 1fr auto;
+      padding: 1.5rem 2rem;
+    }
+
+    .budget-total-label {
+      font-family: 'Syne', sans-serif;
+      font-weight: 700;
+      font-size: 1rem;
+      color: #333;
+    }
+
+    .budget-total-amount {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: 1.5rem;
+      background: linear-gradient(135deg, #99024d);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .contact-section { background: rgba(255,255,255,0.015); }
+
+  
+   
+
+    @keyframes shimmer {
+      0% { background-position: 200% 0; }
+      100% { background-position: -200% 0; }
+    }
+
+
+    footer {
+      padding: 2rem 4rem;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: relative;
+      z-index: 1;
+    }
+
+    .footer-logo {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: 0.95rem;
+      color: #69002c;
+    }
+
+     .nav-logo span {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: 1.1rem;
+      letter-spacing: 0.05em;
+      color: #99024d;
+    }
+
+.contact-section { background: rgba(255,255,255,0.015); }
+
+    .contact-card {
+      margin-top: 2rem;
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 1.5rem;
+      padding: 3rem;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .contact-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, #FC8EAC);
+      background-size: 200% 100%;
+      animation: shimmer 3s linear infinite;
+    }
+
+ .contact-heading {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: 1.8rem;
+      line-height: 1.5rem;
+      margin-bottom: 1rem;
+    }
+
+    .contact-heading span {
+      background: linear-gradient(135deg, #f55497);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .contact-sub { font-size: 0.95rem; color: var(--muted); line-height: 1.7; }
+
+    .contact-info-list { display: flex; flex-direction: column; gap: 1.2rem; }
+
+    .contact-info-item { display: flex; align-items: center; gap: 1rem; }
+
+    .contact-info-icon {
+      width: 40px; height: 40px;
+      border-radius: 0.6rem;
+      background: rgba(0,212,255,0.1);
+      border: 1px solid rgba(0,212,255,0.2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+      flex-shrink: 0;
+    }
+
+    .contact-info-label {
+      font-size: 0.7rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 0.15rem;
+    }
+
+    .contact-info-value { font-size: 0.95rem; color: #69002c; font-weight: 500; }
+
+    .contact{
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      background: url(pink\ aura.jpg) #f8aabc no-repeat center;
+    }
+
+      .contact-body {
+      font-size: 1rem;
+      font-weight: 300;
+      line-height: 1.8;
+      color: #333;
+      max-width: 650px;
+    }
+
+    .section-body {
+      font-size: 1rem;
+      font-weight: 300;
+      line-height: 1.8;
+      color: #333;
+      max-width: 650px;
+    }
+    
+    .contact-title {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: clamp(1.8rem, 3vw, 2.8rem);
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+      margin-bottom: 1.25rem;
+    }
+
+    .contact-body span {
+      background: linear-gradient(135deg, #99024d);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    
+
+    
+
+    .footer-copy { font-size: 0.8rem; color: var(--muted); }
+
+    @supports (animation-timeline: view()) {
+      .reveal {
+        opacity: 0;
+        transform: translateY(30px);
+        animation: revealUp 0.7s ease forwards;
+        animation-timeline: view();
+        animation-range: entry 0% entry 25%;
+      }
+    }
+
+    @supports not (animation-timeline: view()) {
+      .reveal { opacity: 1; transform: none; }
+    }
+
+    @keyframes revealUp {
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (max-width: 900px) {
+      nav { padding: 1rem 2rem; }
+      .nav-links { display: none; }
+      section { padding: 4rem 2rem; }
+      .hero { padding: 6rem 2rem 3rem; }
+      .hero-grid { grid-template-columns: 1fr; }
+      .hero-visual { display: none; }
+      .mv-grid { grid-template-columns: 1fr; }
+      .desc-grid { grid-template-columns: 1fr; }
+      .contact-card { grid-template-columns: 1fr; gap: 2rem; }
+      footer { padding: 1.5rem 2rem; flex-direction: column; gap: 0.5rem; text-align: center; }
+      .divider { margin: 0 2rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+      <a class="nav-logo"> STS Project <span>.</span></a>
+    <ul class="nav-links">
+      <li><a href="#intro">Intro</a></li>
+      <li><a href="#purpose">Purpose</a></li>
+      <li><a href="#description">Description</a></li>
+      <li><a href="#budget">Budget</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <section class="hero" id="intro">
+    <div class="hero-glow"></div>
+    <div class="hero-glow-2"></div>
+    <div class="hero-grid">
+      <div class="hero-content">
+        <div class="hero-tag">Concept Paper</div>
+        <h1>From Silence to Signals<span>: ICT in Disaster Awareness</span></h1>
+        <p class="hero-desc">
+         Ensures that communities remain informed during calamities or disasters. This application has the capacity to provide users with information that can guide them on the necessary steps to undertake during calamities or disasters.
+        </p>
+   
+  </section>
+
+  <div class="divider"></div>
+
+  <section id="purpose">
+    <div class="section-inner reveal">
+      <div class="section-eyebrow">Background</div>
+      <h2 class="section-title">Why This Project Matters</h2>
+      <p class="section-body">
+        ICT has The mobile application "From Silence to Signals" was developed for both Android and iOS platforms, providing an easy-to-use interface for mobile phones to be used as communication devices during disasters.
+      </p>
+      <p class="section-body" style="margin-top:1rem;">
+        The main objective of this project is to create awareness about poor disaster management preparedness by informing people about the risks and effects that may happen in a disaster, such as typhoon or an earthquake, or flood, if people in a community are not prepared for these calamities, as well as encourage people in the community to be prepared for a disaster by preparing an emergency plan guidlines. Moreover, to create awareness through a web page by developing a website that will provide information about disaster preparedness tips and guidelines, and help people who are in a disaster-prone community understand the importance of disaster preparedness in reducing damage. The mobile disaster management application is intended to help users to be more prepared, alert, and respond when a disaster situation occurs.
+      </p>
+      
+
+</div>
+
+  <section class="about" id="about">
+    <h1 class="heading"><span> Disasters</span></h1>
+  <div class="row">
+    <div class="video-container">
+        <video src="videoplayback.mp4" loop autoplay muted></video>
+    </div>
+
+    <div class="content">
+        <p> 
+            Natural disasters pose major threats and challenges to many parts of the country. It cannot be avoided, but its harmful effects can be mitigated by employing specific techniques. Planning and preparation are the most critical steps in mitigating the effects of a disaster. With advances in information and communication technologies, it is now possible to predict the location and extent of a prospective disaster (Biswal, 2024). 
+        </p>
+    </div>
+</section>
+</div>
+
+  
+
+
+  <div class="divider"></div>
+
+  <section class="desc-section" id="description">
+    <div class="section-inner reveal">
+      <div class="section-eyebrow">Description</div>
+      <h2 class="section-title">What the App Offers</h2>
+      <p class="section-body">
+         The app From Silence to Signals provides quick alert systems and raises awareness for many people. With this, people can prepare for upcoming disasters without rushing or panicking. They will now be able to prepare for any inconvenience or problems that disasters may bring
+      </p>
+      <div class="desc-grid">
+
+        <div class="desc-card">
+          <div class="desc-card-num">01</div>
+          <h4>Interactive Maps</h4>
+          <p>
+            Enables the user to see the areas affected by each hazard, identify safe routes (i.e., to escape danger), locate available shelters, and identify nearby clinics, with all of the mapping data being stored locally/cached so that it may be accessed offline
+          </p>
+        </div>
+
+        <div class="desc-card">
+          <div class="desc-card-num">02</div>
+          <h4>SMS-based disaster alerts</h4>
+          <p>
+            Identifies specific actions to take in the event of a disaster; for example "in the event of an earthquake, drop, cover and hold on to something", a single tap SOS to send your location (using live GPS) to family members and local governments, and the ability to create and store a family emergency action plan offline
+           </p>
+        </div>
+        
+      
+      <div class="desc-card">
+          <div class="desc-card-num">03</div>
+          <h4>Hotline Numbers</h4>
+          <p>
+            For use during emergencies, lists of resources that can be used in helping you recover from a disaster, and tracking to assist rescue organizations
+          </p>
+        </div>
+     
+      <div class="desc-card">
+          <div class="desc-card-num">04</div>
+          <h4>Weather Forecasting APIs</h4>
+          <p>
+            Provide the users with advanced notification of potential weather-related disasters on a 24-hour-a-day basis. In addition, the mobile application will allow users to communicate when cell service is unavailable or not functioning by enabling them to send messages via Bluetooth mesh technology or through a store-and-forward process
+          </p>
+        </div>
+
+        <div class="desc-card">
+          <div class="desc-card-num">05</div>
+          <h4>Device Compatibility</h4>
+          <p>
+            With its wide compatibility system, it works in almost all types of mobile phones or devices. This could be reliable and useful for any device to alert people
+          </p>
+        </div>          
+      </section> 
+
+<div class="divider"></div>
+
+      <section class="products" id="products">
+
+  <h1 class="heading"> Key <span> Features </span></h1>
+  <div class="box-container">
+
+<div class="box">
+    <span class="discount">User Profile</span>
+    <div class="image">
+        <img src="7.png" alt="">
+    </div>
+    <div class="content">
+    </div>
+</div>
+
+<div class="box">
+    <span class="discount">Website</span>
+    <div class="image">
+        <img src="2.png" alt="">
+    </div>
+    <div class="content">
+        <h3></h3>
+    </div>
+</div>
+
+<div class="box">
+    <span class="discount">Safety Measures</span>
+    <div class="image">
+        <img src="3.png" alt="">
+    </div>
+    <div class="content"></div>
+</div>
+
+<div class="box">
+    <span class="discount">Offline Messaging</span>
+    <div class="image">
+        <img src="4.png" alt="">
+    </div>
+    <div class="content"></div>
+</div>
+
+<div class="box">
+    <span class="discount">Alert Messages</span>
+    <div class="image">
+        <img src="5.png" alt="">
+    </div>
+    <div class="content">
+    </div>
+</div>
+
+<div class="box">
+    <span class="discount">Weather Forecasting API</span>
+    <div class="image">
+        <img src="6.png" alt="">
+    </div>
+    <div class="content">
+    </div>
+</div>
+
+<div class="box">
+    <span class="discount">Maps</span>
+    <div class="image">
+        <img src="1.png" alt="">
+    </div>
+    <div class="content">
+    </div>
+</div>
+
+<div class="box">
+    <span class="discount">Hotlines</span>
+    <div class="image">
+        <img src="8.png" alt="">
+    </div>
+    <div class="content">
+    </div>
+</div>
+ 
+  </div>
+
+</section>
+
+    
+  <div class="divider"></div>
+
+  <section id="budget">
+    <div class="section-inner reveal">
+      <div class="section-eyebrow">Support</div>
+      <h2 class="section-title">Project Budget👛</h2>
+      <p class="section-body">
+        To acquire a reliable and accurate application for communicating during emergencies, the mobile disaster management application and website require various technical resources and financial support, including:
+      <div class="budget-wrapper">
+        <div class="budget-header">
+          <span>Item</span>
+          <span>Estimated Cost</span>
+        </div>
+        <div class="budget-row">
+          <div class="budget-item-name">☁️ Cloud Hosting</div>
+          <div class="budget-item-amount">₱2,500</div>
+        </div>
+
+        <div class="budget-row">
+          <div class="budget-item-name">📱 Mobile Application Development</div>
+          <div class="budget-item-amount">₱120,000</div>
+        </div>
+
+        <div class="budget-row">
+          <div class="budget-item-name">☀️ API Integration</div>
+          <div class="budget-item-amount">₱15,000</div>
+        </div>
+
+        <div class="budget-row">
+          <div class="budget-item-name">📍 GPS/Location Services</div>
+          <div class="budget-item-amount">₱20,000</div>
+        </div>
+
+        <div class="budget-row">
+          <div class="budget-item-name">🔔 Push Notification System</div>
+          <div class="budget-item-amount">₱12,000</div>
+        </div>
+
+        <div class="budget-row">
+          <div class="budget-item-name">📴 Offline Mode Functionality</div>
+          <div class="budget-item-amount">₱9,000</div>
+        </div>
+
+        <div class="budget-row">
+          <div class="budget-item-name">🖥️ Website Development</div>
+          <div class="budget-item-amount">₱35,000</div>
+        </div>
+
+        <div class="budget-row">
+          <div class="budget-item-name">🔧 Maintainance and Update</div>
+          <div class="budget-item-amount">₱12,000</div>
+        </div>
+
+        <div class="budget-total">
+          <div class="budget-total-label">Total Estimated Budget</div>
+          <div class="budget-total-amount">₱225,500</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+
+    <section class="contact-section" id="contact">
+    <div class="section-inner reveal">
+      <div class="section-eyebrow">Get In Touch</div>
+     
+      <div class="contact-title">About Us</div>
+       <p class="contact-body">
+        We are a group of students from Our Lady of Fatima University - Valenzuela Campus, who are focused on using ICT to improve community awareness and readiness when a disaster occurs. With the help of ICT, it delivers reliable, timely, and accurate information that helps people and the community to respond to disasters. Moreover, our project aims to improve user awareness, preparedness, and responsible digital citizenship by creating quick access to important information and enhancing communication between users, families, and government agencies during times of disasters and emergencies. 
+       </p>
+       <p class="contact-body" style="margin-top:1rem;">
+       Each member of the project team gave their time and effort, knowledge, and skills as students to create the project. The team worked together to ensure that each part of the project was done despite not having professional experience.
+      </p>
+      <p class="contact-body" style="margin-top:1rem;">
+         To further help the community, we do our best to improve our project, and we are open to feedback. For questions, suggestions,s or cooperation, you may <span>contact the following project coordinators:</span>
+      </p>
+
+
+      <div class="contact-card">
+        <div class="contact-info-list">
+          <div class="contact-info-item">
+            <div class="contact-info-icon">👤</div>
+            <div>
+              <div class="contact-info-label">Name</div>
+              <div class="contact-info-value"> Ma. Shekiena C. Alcoberz</div>
+            </div>
+          </div>
+          <div class="contact-info-item">
+            <div class="contact-info-icon">💼</div>
+            <div>
+              <div class="contact-info-label">Position</div>
+              <div class="contact-info-value">Project Coordinator</div>
+            </div>
+          </div>
+          <div class="contact-info-item">
+            <div class="contact-info-icon">✉️</div>
+            <div>
+              <div class="contact-info-label">Email</div>
+              <div class="contact-info-value"> mcalcober0088val@student.fatima.edu.ph</div>
+            </div>
+          </div>
+          <div class="contact-info-item">
+            <div class="contact-info-icon">📱</div>
+            <div>
+              <div class="contact-info-label">Phone</div>
+              <div class="contact-info-value">0956-934-6398</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+     <div class="contact-card">
+        <div class="contact-info-list">
+          <div class="contact-info-item">
+            <div class="contact-info-icon">👤</div>
+            <div>
+              <div class="contact-info-label">Name</div>
+              <div class="contact-info-value">Mary Shanel Arnaiz </div>
+            </div>
+          </div>
+          <div class="contact-info-item">
+            <div class="contact-info-icon">💼</div>
+            <div>
+              <div class="contact-info-label">Position</div>
+              <div class="contact-info-value">Project Coordinator</div>
+            </div>
+          </div>
+          <div class="contact-info-item">
+            <div class="contact-info-icon">✉️</div>
+            <div>
+              <div class="contact-info-label">Email</div>
+              <div class="contact-info-value"> marnaiz3680val@student.fatima.edu.ph</div>
+            </div>
+          </div>
+          <div class="contact-info-item">
+            <div class="contact-info-icon">📱</div>
+            <div>
+              <div class="contact-info-label">Phone</div>
+              <div class="contact-info-value">0991-947-2681</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+   
+     <div class="contact-card">
+        <div class="contact-info-list">
+          <div class="contact-info-item">
+            <div class="contact-info-icon">👤</div>
+            <div>
+              <div class="contact-info-label">Name</div>
+              <div class="contact-info-value"> Aaron Stephen E. Barasona</div>
+            </div>
+          </div>
+          <div class="contact-info-item">
+            <div class="contact-info-icon">💼</div>
+            <div>
+              <div class="contact-info-label">Position</div>
+              <div class="contact-info-value">Project Coordinator</div>
+            </div>
+          </div>
+          <div class="contact-info-item">
+            <div class="contact-info-icon">✉️</div>
+            <div>
+              <div class="contact-info-label">Email</div>
+              <div class="contact-info-value">aebarasona5196val@student.fatima.edu.ph</div>
+            </div>
+          </div>
+          <div class="contact-info-item">
+            <div class="contact-info-icon">📱</div>
+            <div>
+              <div class="contact-info-label">Phone</div>
+              <div class="contact-info-value">0956-169-5489</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+     <div class="contact-card">
+        <div class="contact-info-list">
+          <div class="contact-info-item">
+            <div class="contact-info-icon">👤</div>
+            <div>
+              <div class="contact-info-label">Name</div>
+              <div class="contact-info-value">Christian A. Caballero</div>
+            </div>
+          </div>
+          <div class="contact-info-item">
+            <div class="contact-info-icon">💼</div>
+            <div>
+              <div class="contact-info-label">Position</div>
+              <div class="contact-info-value">Project Coordinator</div>
+            </div>
+          </div>
+          <div class="contact-info-item">
+            <div class="contact-info-icon">✉️</div>
+            <div>
+              <div class="contact-info-label">Email</div>
+              <div class="contact-info-value">cacaballero0005val@student.fatima.edu.ph</div>
+            </div>
+          </div>
+          <div class="contact-info-item">
+            <div class="contact-info-icon">📱</div>
+            <div>
+              <div class="contact-info-label">Phone</div>
+              <div class="contact-info-value">0951-074-3774</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+     <div class="contact-card">
+        <div class="contact-info-list">
+          <div class="contact-info-item">
+            <div class="contact-info-icon">👤</div>
+            <div>
+              <div class="contact-info-label">Name</div>
+              <div class="contact-info-value"> Maicah Joy Guerrero</div>
+            </div>
+          </div>
+          <div class="contact-info-item">
+            <div class="contact-info-icon">💼</div>
+            <div>
+              <div class="contact-info-label">Position</div>
+              <div class="contact-info-value">Project Coordinator</div>
+            </div>
+          </div>
+          <div class="contact-info-item">
+            <div class="contact-info-icon">✉️</div>
+            <div>
+              <div class="contact-info-label">Email</div>
+              <div class="contact-info-value">mguerrero3826val@student.fatima.edu.ph</div>
+            </div>
+          </div>
+          <div class="contact-info-item">
+            <div class="contact-info-icon">📱</div>
+            <div>
+              <div class="contact-info-label">Phone</div>
+              <div class="contact-info-value"> 0950-365-4465</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+     <div class="contact-card">
+        <div class="contact-info-list">
+          <div class="contact-info-item">
+            <div class="contact-info-icon">👤</div>
+            <div>
+              <div class="contact-info-label">Name</div>
+              <div class="contact-info-value"> Ivan S. Huliganga </div>
+            </div>
+          </div>
+          <div class="contact-info-item">
+            <div class="contact-info-icon">💼</div>
+            <div>
+              <div class="contact-info-label">Position</div>
+              <div class="contact-info-value">Project Coordinator</div>
+            </div>
+          </div>
+          <div class="contact-info-item">
+            <div class="contact-info-icon">✉️</div>
+            <div>
+              <div class="contact-info-label">Email</div>
+              <div class="contact-info-value">ishuliganga3556val@student.fatima.edu.ph</div>
+            </div>
+          </div>
+          <div class="contact-info-item">
+            <div class="contact-info-icon">📱</div>
+            <div>
+              <div class="contact-info-label">Phone</div>
+              <div class="contact-info-value">0926-646-3320</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+     <div class="contact-card">
+        <div class="contact-info-list">
+          <div class="contact-info-item">
+            <div class="contact-info-icon">👤</div>
+            <div>
+              <div class="contact-info-label">Name</div>
+              <div class="contact-info-value">Kate Justine P. Kho</div>
+            </div>
+          </div>
+          <div class="contact-info-item">
+            <div class="contact-info-icon">💼</div>
+            <div>
+              <div class="contact-info-label">Position</div>
+              <div class="contact-info-value">Project Coordinator</div>
+            </div>
+          </div>
+          <div class="contact-info-item">
+            <div class="contact-info-icon">✉️</div>
+            <div>
+              <div class="contact-info-label">Email</div>
+              <div class="contact-info-value">kpkho3325val@student.fatima.edu.ph</div>
+            </div>
+          </div>
+          <div class="contact-info-item">
+            <div class="contact-info-icon">📱</div>
+            <div>
+              <div class="contact-info-label">Phone</div>
+              <div class="contact-info-value">0976-220-4077</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+     <div class="contact-card">
+        <div class="contact-info-list">
+          <div class="contact-info-item">
+            <div class="contact-info-icon">👤</div>
+            <div>
+              <div class="contact-info-label">Name</div>
+              <div class="contact-info-value">Ma. Daniel Margaret Nuevo</div>
+            </div>
+          </div>
+          <div class="contact-info-item">
+            <div class="contact-info-icon">💼</div>
+            <div>
+              <div class="contact-info-label">Position</div>
+              <div class="contact-info-value">Project Coordinator</div>
+            </div>
+          </div>
+          <div class="contact-info-item">
+            <div class="contact-info-icon">✉️</div>
+            <div>
+              <div class="contact-info-label">Email</div>
+              <div class="contact-info-value"> mnuevo3681val@student.fatima.edu.ph</div>
+            </div>
+          </div>
+          <div class="contact-info-item">
+            <div class="contact-info-icon">📱</div>
+            <div>
+              <div class="contact-info-label">Phone</div>
+              <div class="contact-info-value">0919-547-5004</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+     <div class="contact-card">
+        <div class="contact-info-list">
+          <div class="contact-info-item">
+            <div class="contact-info-icon">👤</div>
+            <div>
+              <div class="contact-info-label">Name</div>
+              <div class="contact-info-value">Luisa Ellise V. Sumaway </div>
+            </div>
+          </div>
+          <div class="contact-info-item">
+            <div class="contact-info-icon">💼</div>
+            <div>
+              <div class="contact-info-label">Position</div>
+              <div class="contact-info-value">Project Coordinator</div>
+            </div>
+          </div>
+          <div class="contact-info-item">
+            <div class="contact-info-icon">✉️</div>
+            <div>
+              <div class="contact-info-label">Email</div>
+              <div class="contact-info-value">lvsumaway4239val@student.fatima.edu.ph</div>
+            </div>
+          </div>
+          <div class="contact-info-item">
+            <div class="contact-info-icon">📱</div>
+            <div>
+              <div class="contact-info-label">Phone</div>
+              <div class="contact-info-value">0999-379-6721</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+     <div class="contact-card">
+        <div class="contact-info-list">
+          <div class="contact-info-item">
+            <div class="contact-info-icon">👤</div>
+            <div>
+              <div class="contact-info-label">Name</div>
+              <div class="contact-info-value">Jilian Rose R. Valdezco</div>
+            </div>
+          </div>
+          <div class="contact-info-item">
+            <div class="contact-info-icon">💼</div>
+            <div>
+              <div class="contact-info-label">Position</div>
+              <div class="contact-info-value">Project Coordinator</div>
+            </div>
+          </div>
+          <div class="contact-info-item">
+            <div class="contact-info-icon">✉️</div>
+            <div>
+              <div class="contact-info-label">Email</div>
+              <div class="contact-info-value">jrvaldezco4089val@student.fatima.edu.ph</div>
+            </div>
+          </div>
+          <div class="contact-info-item">
+            <div class="contact-info-icon">📱</div>
+            <div>
+              <div class="contact-info-label">Phone</div>
+              <div class="contact-info-value">0976-388-6470</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+
+  </section>
+ 
+
+  
+   <footer>
+    <div class="footer-logo">STEM-P5 Group 4</div>
+    <div class="footer-copy">Concept Paper — ICT-From Silence to Signals: ICT in Disaster Awareness</div>
+  </footer>
+
+</body>
+</html>
